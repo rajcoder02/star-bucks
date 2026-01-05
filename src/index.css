@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap&text=ClaimYourStarbucksRewards$100ExclusiveOffer');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ultra-fast loading optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Touch-friendly mobile optimizations */
+button, input, select, textarea {
+  touch-action: manipulation;
+  min-height: 44px; /* iOS accessibility requirement */
+}
+
+/* Aggressive performance CSS */
+img {
+  content-visibility: auto;
+  contain-intrinsic-size: 300px 200px;
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 640px) {
+  .animate-float {
+    animation-duration: 2s;
+  }
+}
+
+/* Starbucks Landing Page Design System */
+
+@layer base {
+  :root {
+    /* Official Starbucks Brand Colors */
+    --starbucks-green: 160 100% 15%;
+    --starbucks-dark-green: 160 100% 12%;
+    --starbucks-light-green: 160 50% 25%;
+    --starbucks-gold: 45 100% 55%;
+    --starbucks-warm-gold: 42 98% 60%;
+    
+    /* Main Design System */
+    --background: 160 100% 15%;
+    --foreground: 0 0% 100%;
+
+    --card: 160 80% 18%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 160 100% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 160 100% 15%;
+
+    --secondary: 160 50% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 160 40% 20%;
+    --muted-foreground: 0 0% 80%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 160 100% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 30% 25%;
+    --input: 160 30% 20%;
+    --ring: 45 100% 50%;
+
+    /* Shadows */
+    --shadow-glow: 0 8px 32px hsla(45, 100%, 50%, 0.3);
+    --shadow-card: 0 4px 20px hsla(160, 100%, 8%, 0.4);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--starbucks-green)), hsl(var(--starbucks-dark-green)));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--starbucks-gold)), hsl(var(--starbucks-warm-gold)));
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Keep same colors for consistency */
+    --background: 160 100% 15%;
+    --foreground: 0 0% 100%;
+    --card: 160 80% 18%;
+    --card-foreground: 0 0% 100%;
+    --popover: 160 100% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 45 100% 50%;
+    --primary-foreground: 160 100% 15%;
+    --secondary: 160 50% 25%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 160 40% 20%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 160 100% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 30% 25%;
+    --input: 160 30% 20%;
+    --ring: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: linear-gradient(135deg, hsl(var(--starbucks-green)), hsl(var(--starbucks-dark-green)));
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  /* Custom animations */
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsla(45, 100%, 50%, 0.3); 
+    }
+    50% { 
+      box-shadow: 0 0 30px hsla(45, 100%, 50%, 0.6); 
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% { 
+      transform: translateY(0px); 
+    }
+    50% { 
+      transform: translateY(-10px); 
+    }
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Starbucks-style glow effect */
+  @keyframes starbucks-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsla(45, 100%, 50%, 0.4), 0 0 40px hsla(160, 100%, 15%, 0.2); 
+    }
+    50% { 
+      box-shadow: 0 0 30px hsla(45, 100%, 50%, 0.6), 0 0 60px hsla(160, 100%, 15%, 0.3); 
+    }
+  }
+  
+  .animate-starbucks-glow {
+    animation: starbucks-glow 2.5s ease-in-out infinite;
+  }
+}
